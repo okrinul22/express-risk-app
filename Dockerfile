@@ -10,10 +10,9 @@ ENV PORT=$PORT
 RUN apk update && apk add --no-cache tini
 WORKDIR /app
 COPY package*.json ./
-RUN corepack enable && corepack prepare pnpm@latest-8 --activate
 COPY . .
 # Install dependencies for production
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --prod
+RUN npm install --production
 
 RUN addgroup --system --gid 1001 nonroot && adduser --system --uid 1001 nonroot
 
